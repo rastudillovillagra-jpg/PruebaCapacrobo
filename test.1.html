@@ -1,37 +1,52 @@
 <!DOCTYPE html>
+<!-- Declara que es un documento HTML5 (modo estándar en navegadores). -->
 <html lang="es">
+<!-- lang="es": idioma del contenido (accesibilidad y buscadores). -->
+
 <head>
+    <!-- Cabecera: metadatos y estilos; no es visible directamente en la página. -->
+
     <meta charset="UTF-8">
+    <!-- Codificación UTF-8 para tildes, eñes y símbolos. -->
+
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Hace que en móviles la página escale bien (ancho adaptable). -->
+
     <title>CapaRobo — Portal de Capacitación</title>
+    <!-- Título que aparece en la pestaña del navegador. -->
+
     <style>
+        /* ========== Variables de color y tamaño reutilizables ========== */
         :root {
-            --bg: #0f1419;
-            --bg-card: #1a2332;
-            --bg-elevated: #243044;
-            --text: #e8eef5;
-            --text-muted: #8b9cb3;
-            --accent: #00c8a0;
-            --accent-dim: #009e7e;
-            --border: #2d3a4f;
-            --danger: #ff6b6b;
-            --radius: 12px;
+            --bg: #0f1419;              /* color de fondo base oscuro */
+            --bg-card: #1a2332;         /* fondo de tarjetas y paneles */
+            --bg-elevated: #243044;    /* superficies un poco más claras */
+            --text: #e8eef5;           /* texto principal claro */
+            --text-muted: #8b9cb3;     /* texto secundario / ayuda */
+            --accent: #00c8a0;         /* color de marca / botones */
+            --accent-dim: #009e7e;     /* acento más oscuro (hover) */
+            --border: #2d3a4f;         /* bordes discretos */
+            --danger: #ff6b6b;         /* mensajes de error */
+            --radius: 12px;            /* redondeo común de cajas */
         }
 
+        /* Todos los elementos: el ancho incluye padding y borde (evita desbordes). */
         * { box-sizing: border-box; }
 
+        /* Cuerpo: tipografía, fondo en degradado, texto claro, layout centrado arriba. */
         body {
             font-family: 'Segoe UI', system-ui, sans-serif;
             background: linear-gradient(145deg, var(--bg) 0%, #162030 50%, #0d1218 100%);
             color: var(--text);
-            min-height: 100vh;
-            margin: 0;
+            min-height: 100vh;       /* mínimo alto de ventana (scroll si hace falta) */
+            margin: 0;               /* quita márgenes por defecto del navegador */
             display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding: 24px 16px 48px;
+            justify-content: center; /* centra horizontalmente el contenido flex */
+            align-items: flex-start; /* alinea bloques arriba (no centrado vertical total) */
+            padding: 24px 16px 48px; /* aire alrededor del contenido */
         }
 
+        /* Logo + texto: fila horizontal centrada. */
         .brand {
             display: flex;
             align-items: center;
@@ -39,11 +54,12 @@
             margin-bottom: 20px;
             justify-content: center;
         }
-        .brand svg { flex-shrink: 0; }
+        .brand svg { flex-shrink: 0; } /* el SVG no se aplasta */
         .brand-text { text-align: left; }
         .brand-text strong { display: block; font-size: 1.15rem; letter-spacing: 0.02em; }
         .brand-text span { font-size: 0.75rem; color: var(--text-muted); }
 
+        /* Tarjeta del login: ancho máximo, sombra, borde. */
         .card {
             background: var(--bg-card);
             padding: 28px;
@@ -55,6 +71,7 @@
             text-align: center;
         }
 
+        /* Pestañas Entrar / Registrarse. */
         .tabs {
             display: flex;
             margin-bottom: 18px;
@@ -62,20 +79,21 @@
             cursor: pointer;
         }
         .tab {
-            flex: 1;
+            flex: 1;                 /* cada pestaña ocupa mitad */
             padding: 10px;
             color: var(--text-muted);
-            transition: 0.25s;
+            transition: 0.25s;       /* animación suave al cambiar estilo */
         }
         .active-tab {
             color: var(--accent);
             border-bottom: 2px solid var(--accent);
             font-weight: 600;
-            margin-bottom: -1px;
+            margin-bottom: -1px;     /* alinea con el borde inferior del contenedor */
         }
 
         h2 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 600; }
 
+        /* Campos de usuario y contraseña. */
         input {
             width: 100%;
             padding: 12px 14px;
@@ -88,6 +106,7 @@
         input::placeholder { color: var(--text-muted); }
         input:focus { outline: none; border-color: var(--accent); }
 
+        /* Botón principal relleno. */
         .btn {
             width: 100%;
             padding: 12px;
@@ -102,6 +121,7 @@
             transition: background 0.2s;
         }
         .btn:hover { background: var(--accent-dim); color: var(--text); }
+        /* Botón solo borde (secundario). */
         .btn-outline {
             background: transparent;
             color: var(--accent);
@@ -117,6 +137,7 @@
             line-height: 1.4;
         }
 
+        /* Panel de módulos tras login: oculto hasta que JS ponga display:block. */
         #trainingPanel {
             display: none;
             width: 100%;
@@ -140,6 +161,7 @@
         }
         .panel-header .brand { margin: 0; justify-content: flex-start; }
 
+        /* Grid responsive de tarjetas de módulo. */
         .module-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -156,7 +178,7 @@
         .module-card p { margin: 0 0 14px; font-size: 0.9rem; color: var(--text-muted); line-height: 1.45; }
         .module-card .btn { margin-top: 0; }
 
-        /* Curso */
+        /* ========== Panel del curso (lecciones) ========== */
         #coursePanel {
             display: none;
             width: 100%;
@@ -193,7 +215,7 @@
         .lesson-link:hover { background: rgba(0, 200, 160, 0.1); }
         .lesson-link.active { background: rgba(0, 200, 160, 0.2); color: var(--accent); font-weight: 600; }
 
-        .course-main { flex: 1; padding: 24px 28px; min-width: 0; }
+        .course-main { flex: 1; padding: 24px 28px; min-width: 0; } /* min-width:0 evita desborde flex */
         .course-main h1 { margin: 0 0 12px; font-size: 1.5rem; }
         .course-main .meta { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; }
         .course-content { line-height: 1.65; color: #c5d4e5; }
@@ -210,7 +232,7 @@
             display: block;
             padding: 14px;
             margin: 12px 0;
-            white-space: pre-wrap;
+            white-space: pre-wrap;   /* respeta saltos de línea en el código de ejemplo */
             border: 1px solid var(--border);
         }
         .course-footer {
@@ -241,9 +263,13 @@
     </style>
 </head>
 <body>
+    <!-- ========== Vista 1: Login / Registro ========== -->
 
     <div id="authBox" class="card">
+        <!-- id="authBox": lo usa JavaScript para mostrar u ocultar esta caja. -->
+
         <div class="brand">
+            <!-- Logo vectorial (SVG): dibujo de brazo sin archivo externo. -->
             <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <rect x="4" y="28" width="40" height="8" rx="2" fill="#243044" stroke="#00c8a0" stroke-width="1.5"/>
                 <path d="M24 28V18" stroke="#00c8a0" stroke-width="2.5" stroke-linecap="round"/>
@@ -258,16 +284,21 @@
             </div>
         </div>
         <div class="tabs">
+            <!-- onclick llama a la función JS switchMode con el modo activo. -->
             <div id="tLogin" class="tab active-tab" onclick="switchMode('login')">Entrar</div>
             <div id="tReg" class="tab" onclick="switchMode('reg')">Registrarse</div>
         </div>
         <h2 id="formTitle">Bienvenido</h2>
+        <!-- id="username" / "password": JS lee .value al enviar el formulario. -->
         <input type="text" id="username" placeholder="Usuario" autocomplete="username">
         <input type="password" id="password" placeholder="Contraseña" autocomplete="current-password">
         <button type="button" class="btn" id="btnAction" onclick="handleSubmit()">Ingresar al Sistema</button>
         <div id="msg"></div>
+        <!-- Aquí se muestran mensajes de error, éxito o "Procesando...". -->
         <p class="hint-demo">Demo local: usuario <code style="color:var(--accent)">test1</code> · contraseña <code style="color:var(--accent)">1234</code></p>
     </div>
+
+    <!-- ========== Vista 2: Panel de módulos (tras login) ========== -->
 
     <div id="trainingPanel">
         <div class="panel-header">
@@ -297,15 +328,19 @@
             <div class="module-card">
                 <h3>Módulo 2 — Herramientas</h3>
                 <p>Contenido en preparación. Próximamente integración con tu backend.</p>
+                <!-- disabled: el botón no se puede pulsar; estilos inline reducen opacidad. -->
                 <button type="button" class="btn" disabled style="opacity:0.45;cursor:not-allowed;">Bloqueado</button>
             </div>
         </div>
     </div>
 
+    <!-- ========== Vista 3: Curso con lecciones ========== -->
+
     <div id="coursePanel">
         <div class="course-layout">
             <nav class="course-nav" aria-label="Lecciones del curso">
                 <h4>Contenido</h4>
+                <!-- lessonNav: JS rellena aquí los botones de cada lección. -->
                 <div id="lessonNav"></div>
             </nav>
             <div class="course-main">
@@ -326,12 +361,21 @@
     </div>
 
     <script>
+        // ----- Estado global (memoria mientras la página está abierta) -----
+
         let mode = 'login';
+        // mode: 'login' o 'reg' — decide si al enviar se llama a /login o /registrar.
 
         const DEMO_LOGIN = { user: 'test1', pass: '1234' };
+        // Credenciales de demostración sin servidor (entrada inmediata al portal).
 
         const BASE_URL = "https://overskeptical-unnominally-maurita.ngrok-free.dev";
+        // URL base del backend (Colab/ngrok); se concatena con /login o /registrar.
 
+        /*
+         * LESSONS: array de objetos; cada uno tiene title, meta y html (fragmento HTML del texto de la lección).
+         * El índice en el array es el número de lección (0 = primera).
+         */
         const LESSONS = [
             {
                 title: "1. Introducción al brazo robótico",
@@ -444,7 +488,9 @@ MoveJ(deposit_joints, vel=25%)</div>
         ];
 
         let currentLesson = 0;
+        // Índice de la lección visible (0 .. LESSONS.length-1).
 
+        /** Cambia entre pestañas Entrar y Registrarse y actualiza textos del formulario. */
         function switchMode(newMode) {
             mode = newMode;
             document.getElementById('tLogin').className = mode === 'login' ? 'tab active-tab' : 'tab';
@@ -454,18 +500,21 @@ MoveJ(deposit_joints, vel=25%)</div>
             document.getElementById('msg').innerText = '';
         }
 
+        /** Muestra solo la caja de login; oculta módulos y curso. */
         function showAuth() {
             document.getElementById('authBox').style.display = 'block';
             document.getElementById('trainingPanel').style.display = 'none';
             document.getElementById('coursePanel').style.display = 'none';
         }
 
+        /** Muestra el grid de módulos; oculta login y curso. */
         function showDashboard() {
             document.getElementById('authBox').style.display = 'none';
             document.getElementById('trainingPanel').style.display = 'block';
             document.getElementById('coursePanel').style.display = 'none';
         }
 
+        /** Muestra el panel del curso a pantalla completa del flujo. */
         function showCourseView() {
             document.getElementById('authBox').style.display = 'none';
             document.getElementById('trainingPanel').style.display = 'none';
@@ -476,11 +525,13 @@ MoveJ(deposit_joints, vel=25%)</div>
             showDashboard();
         }
 
+        /** Cierra sesión: reinicia lección y vuelve al login. */
         function logout() {
             currentLesson = 0;
             showAuth();
         }
 
+        /** Genera un botón por cada lección en #lessonNav; marca .active la actual. */
         function buildLessonNav() {
             const nav = document.getElementById('lessonNav');
             nav.innerHTML = '';
@@ -494,6 +545,7 @@ MoveJ(deposit_joints, vel=25%)</div>
             });
         }
 
+        /** Pinta título, meta, cuerpo HTML, barra de progreso y estado de botones prev/next. */
         function renderLesson() {
             const L = LESSONS[currentLesson];
             document.getElementById('lessonTitle').textContent = L.title;
@@ -511,6 +563,7 @@ MoveJ(deposit_joints, vel=25%)</div>
             buildLessonNav();
         }
 
+        /** Abre el curso desde el primer tema. */
         function openCourse() {
             currentLesson = 0;
             showCourseView();
@@ -518,6 +571,7 @@ MoveJ(deposit_joints, vel=25%)</div>
             renderLesson();
         }
 
+        /** Regresa al listado de módulos sin cerrar sesión. */
         function closeCourse() {
             showDashboard();
         }
@@ -530,6 +584,10 @@ MoveJ(deposit_joints, vel=25%)</div>
             if (currentLesson < LESSONS.length - 1) { currentLesson++; renderLesson(); }
         }
 
+        /**
+         * Envío del formulario: primero comprueba demo test1/1234 en login;
+         * si no, hace POST JSON al servidor; en error de red muestra ayuda.
+         */
         async function handleSubmit() {
             const user = document.getElementById('username').value.trim();
             const pass = document.getElementById('password').value;
